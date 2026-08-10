@@ -1,66 +1,143 @@
 import React from 'react';
 import { useAuth } from '../context/AuthContext';
-import { LogOut, Users, Activity, CreditCard, Bot } from 'lucide-react';
+import { useSidebar } from '../context/SidebarContext';
+import { useTheme } from '../context/ThemeContext';
+import { Users, Activity, TrendingUp, Calendar, DollarSign } from 'lucide-react';
 
 export const DashboardPage: React.FC = () => {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
+  const { isExpanded } = useSidebar();
+  const { isDark } = useTheme();
 
   return (
-    <div className="min-h-screen bg-valhalla-bg-deep p-4 sm:p-6 md:p-8">
-      {/* HEADER Responsivo */}
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 border-b border-slate-800/50 pb-6 gap-4">
-        <div className="flex items-center gap-4">
-          <div className="bg-valhalla-bg-card p-3 rounded-xl border border-slate-800">
-             <Bot className="w-8 h-8 text-valhalla-cyan" />
-          </div>
-          <div>
-            <h1 className="text-3xl font-black text-white tracking-tighter">System Overview</h1>
-            <p className="text-slate-400 text-sm mt-1">Operator: <span className="text-valhalla-cyan-dim font-mono">{user?.email}</span> [{user?.role}]</p>
-          </div>
+    <div 
+      className="min-h-screen p-4 sm:p-6 md:p-8 transition-all duration-300"
+      style={{ 
+        backgroundColor: isDark ? 'var(--color-app-bg-dark)' : 'var(--color-app-bg-light)',
+        paddingLeft: isExpanded ? '268px' : '88px'
+      }}
+    >
+      {/* HEADER */}
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 pb-6 gap-4" style={{ borderBottom: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)' }}>
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>Dashboard</h1>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Welcome back, <span className="font-medium" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>{user?.email}</span></p>
         </div>
-        <button
-          onClick={logout}
-          className="flex items-center gap-2.5 bg-valhalla-bg-card hover:bg-slate-800 text-slate-300 px-5 py-2.5 rounded-xl border border-slate-800 transition-colors text-sm font-mono uppercase tracking-widest"
-        >
-          <LogOut className="w-4 h-4 text-red-400" />
-          Terminate Session
-        </button>
+        <div className="flex items-center gap-2 text-sm" style={{ color: isDark ? 'var(--color-text-muted-dark)' : 'var(--color-text-muted-light)' }}>
+          <Calendar className="w-4 h-4" />
+          {new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
+        </div>
       </header>
 
-      {/* GRID DE TARJETAS Responsivo: 1 col en móvil, 2 en tablet, 3 en desktop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {/* GRID DE TARJETAS */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
         
         {/* Tarjeta Miembros */}
-        <div className="bg-valhalla-bg-card border border-slate-800/50 p-7 rounded-2xl flex items-center gap-5 shadow-xl relative overflow-hidden group hover:border-valhalla-cyan/20 transition-colors">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-valhalla-cyan/5 rounded-full blur-2xl group-hover:bg-valhalla-cyan/10 transition-colors"></div>
-          <div className="bg-valhalla-cyan/10 p-4 rounded-xl border border-valhalla-cyan/20 text-valhalla-cyan shadow-neon-cyan"><Users className="w-9 h-9" /></div>
-          <div>
-            <p className="text-valhalla-cyan-dim text-xs font-mono font-semibold uppercase tracking-widest">Active Units</p>
-            <h3 className="text-4xl font-extrabold text-white mt-1.5 tracking-tight">1,248</h3>
+        <div style={{
+          backgroundColor: isDark ? 'var(--color-surface-dark)' : 'var(--color-surface-light)',
+          border: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)',
+          borderRadius: '12px',
+          padding: '24px',
+          boxShadow: isDark ? 'var(--shadow-card)' : 'var(--shadow-card-light)',
+        }}>
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{
+              backgroundColor: 'var(--color-brand-subtle)',
+              border: '1px solid var(--color-brand-border)',
+            }}>
+              <Users className="w-6 h-6" style={{ color: 'var(--color-brand)' }} />
+            </div>
+            <span className="text-xs font-mono uppercase tracking-wider" style={{ color: isDark ? 'var(--color-text-muted-dark)' : 'var(--color-text-muted-light)' }}>Total</span>
           </div>
+          <h3 className="text-3xl font-semibold" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>1,248</h3>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Active Members</p>
         </div>
 
         {/* Tarjeta Activity */}
-        <div className="bg-valhalla-bg-card border border-slate-800/50 p-7 rounded-2xl flex items-center gap-5 shadow-xl relative overflow-hidden group hover:border-valhalla-cyan/20 transition-colors">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-valhalla-cyan/5 rounded-full blur-2xl group-hover:bg-valhalla-cyan/10 transition-colors"></div>
-          <div className="bg-valhalla-cyan/10 p-4 rounded-xl border border-valhalla-cyan/20 text-valhalla-cyan shadow-neon-cyan"><Activity className="w-9 h-9" /></div>
-          <div>
-            <p className="text-valhalla-cyan-dim text-xs font-mono font-semibold uppercase tracking-widest">Cycle Check-ins (24h)</p>
-            <h3 className="text-4xl font-extrabold text-white mt-1.5 tracking-tight">342</h3>
+        <div style={{
+          backgroundColor: isDark ? 'var(--color-surface-dark)' : 'var(--color-surface-light)',
+          border: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)',
+          borderRadius: '12px',
+          padding: '24px',
+          boxShadow: isDark ? 'var(--shadow-card)' : 'var(--shadow-card-light)',
+        }}>
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{
+              backgroundColor: 'var(--color-success-bg)',
+              border: '1px solid var(--color-success-border)',
+            }}>
+              <Activity className="w-6 h-6" style={{ color: 'var(--color-success)' }} />
+            </div>
+            <span className="text-xs font-mono uppercase tracking-wider" style={{ color: isDark ? 'var(--color-text-muted-dark)' : 'var(--color-text-muted-light)' }}>24h</span>
           </div>
+          <h3 className="text-3xl font-semibold" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>342</h3>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Check-ins Today</p>
         </div>
 
         {/* Tarjeta Revenue */}
-        <div className="bg-valhalla-bg-card border border-slate-800/50 p-7 rounded-2xl flex items-center gap-5 shadow-xl relative overflow-hidden group hover:border-valhalla-cyan/20 transition-colors col-span-1 md:col-span-2 lg:col-span-1">
-          <div className="absolute top-0 right-0 w-20 h-20 bg-valhalla-cyan/5 rounded-full blur-2xl group-hover:bg-valhalla-cyan/10 transition-colors"></div>
-          <div className="bg-valhalla-cyan/10 p-4 rounded-xl border border-valhalla-cyan/20 text-valhalla-cyan shadow-neon-cyan"><CreditCard className="w-9 h-9" /></div>
-          <div>
-            <p className="text-valhalla-cyan-dim text-xs font-mono font-semibold uppercase tracking-widest">Revenue Cycle Credits</p>
-            <h3 className="text-4xl font-extrabold text-white mt-1.5 tracking-tight">$98,500 <span className="text-2xl text-slate-500">VC</span></h3>
+        <div style={{
+          backgroundColor: isDark ? 'var(--color-surface-dark)' : 'var(--color-surface-light)',
+          border: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)',
+          borderRadius: '12px',
+          padding: '24px',
+          boxShadow: isDark ? 'var(--shadow-card)' : 'var(--shadow-card-light)',
+        }}>
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{
+              backgroundColor: 'var(--color-brand-subtle)',
+              border: '1px solid var(--color-brand-border)',
+            }}>
+              <DollarSign className="w-6 h-6" style={{ color: 'var(--color-brand)' }} />
+            </div>
+            <span className="text-xs font-mono uppercase tracking-wider" style={{ color: isDark ? 'var(--color-text-muted-dark)' : 'var(--color-text-muted-light)' }}>Month</span>
           </div>
+          <h3 className="text-3xl font-semibold" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>$98.5K</h3>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Revenue</p>
+        </div>
+
+        {/* Tarjeta Growth */}
+        <div style={{
+          backgroundColor: isDark ? 'var(--color-surface-dark)' : 'var(--color-surface-light)',
+          border: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)',
+          borderRadius: '12px',
+          padding: '24px',
+          boxShadow: isDark ? 'var(--shadow-card)' : 'var(--shadow-card-light)',
+        }}>
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center" style={{
+              backgroundColor: 'var(--color-success-bg)',
+              border: '1px solid var(--color-success-border)',
+            }}>
+              <TrendingUp className="w-6 h-6" style={{ color: 'var(--color-success)' }} />
+            </div>
+            <span className="text-xs font-mono uppercase tracking-wider text-green-400">+12%</span>
+          </div>
+          <h3 className="text-3xl font-semibold" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>89%</h3>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Retention Rate</p>
         </div>
 
       </div>
+
+      {/* Sección de actividad reciente */}
+      <div style={{
+        backgroundColor: isDark ? 'var(--color-surface-dark)' : 'var(--color-surface-light)',
+        border: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)',
+        borderRadius: '12px',
+        boxShadow: isDark ? 'var(--shadow-card)' : 'var(--shadow-card-light)',
+        overflow: 'hidden',
+      }}>
+        <div className="p-6" style={{ borderBottom: isDark ? '1px solid var(--color-border-dark)' : '1px solid var(--color-border-light)' }}>
+          <h2 className="text-lg font-semibold" style={{ color: isDark ? 'var(--color-text-primary-dark)' : 'var(--color-text-primary-light)' }}>Recent Activity</h2>
+          <p className="text-sm mt-1" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>Latest member registrations and check-ins</p>
+        </div>
+        <div className="p-6" style={{ minHeight: '240px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div className="text-center">
+            <Activity className="w-12 h-12 mx-auto mb-4" style={{ color: isDark ? 'var(--color-text-muted-dark)' : 'var(--color-text-muted-light)' }} />
+            <p className="text-sm" style={{ color: isDark ? 'var(--color-text-secondary-dark)' : 'var(--color-text-secondary-light)' }}>No recent activity to display</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   );
 };
