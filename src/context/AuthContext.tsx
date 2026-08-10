@@ -25,8 +25,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [loading, setLoading] = useState<boolean>(true);
 
     useEffect(() => {
-        const checkAuth = async () =>{
-            if(token) {
+        // Cargar token desde localStorage al inicio
+        const storedToken = localStorage.getItem('valhalla_token');
+        if (storedToken) {
+            setToken(storedToken);
+        }
+        
+        const checkAuth = async () => {
+            const currentToken = localStorage.getItem('valhalla_token');
+            if (currentToken) {
                 try {
                     const response = await api.get('/auth/me');
                     setUser(response.data.user);
@@ -34,12 +41,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     logout();
                 }
             }
-
             setLoading(false);
         };
 
         checkAuth();
-    }, [token]);
+    }, []);
 
     const login = async (email: string, password: string) => {
         const response = await api.post('/auth/login', { email, password });

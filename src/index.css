@@ -1,17 +1,48 @@
 @import "tailwindcss";
 
 @theme {
-  /* Paleta profesional para gimnasio */
-  --color-gym-primary: #1e40af;       /* Azul profesional */
-  --color-gym-primary-dark: #1e3a8a; /* Azul oscuro */
-  --color-gym-accent: #f97316;       /* Naranja energético */
-  --color-gym-accent-hover: #ea580c; /* Naranja más oscuro */
-  --color-gym-bg-dark: #0f172a;      /* Fondo oscuro profesional */
-  --color-gym-bg-card: #1e293b;     /* Fondo tarjeta */
-  --color-gym-text-dark: #e2e8f0;    /* Texto claro */
-  --color-gym-text-light: #1e293b;   /* Texto oscuro */
+  /* Paleta Valhalla Enterprise Fitness - Dark Mode */
+  --color-app-bg-dark: #0B1220;
+  --color-sidebar-bg-dark: #080F1B;
+  --color-surface-dark: #172231;
+  --color-surface-hover-dark: #1B293A;
+  --color-border-dark: #26364A;
   
-  --shadow-gym-accent: 0 0 20px rgba(249, 115, 22, 0.3), 0 0 40px rgba(249, 115, 22, 0.1);
+  --color-text-primary-dark: #F8FAFC;
+  --color-text-secondary-dark: #94A3B8;
+  --color-text-muted-dark: #64748B;
+  
+  /* Light Mode */
+  --color-app-bg-light: #F1F5F9;
+  --color-sidebar-bg-light: #FFFFFF;
+  --color-surface-light: #F8FAFC;
+  --color-surface-hover-light: #F1F5F9;
+  --color-border-light: #E2E8F0;
+  
+  --color-text-primary-light: #0F172A;
+  --color-text-secondary-light: #64748B;
+  --color-text-muted-light: #94A3B8;
+  
+  /* Brand colors (same for both themes) */
+  --color-brand: #F97316;
+  --color-brand-hover: #EA580C;
+  --color-brand-subtle: rgba(249, 115, 22, 0.06);
+  --color-brand-border: rgba(249, 115, 22, 0.18);
+  
+  --color-success: #22C55E;
+  --color-success-bg: rgba(34, 197, 94, 0.08);
+  --color-success-border: rgba(34, 197, 94, 0.25);
+  
+  --color-danger: #EF4444;
+  --color-danger-bg: rgba(239, 68, 68, 0.08);
+  --color-danger-border: rgba(239, 68, 68, 0.25);
+  
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-brand: 0 0 16px rgba(249, 115, 22, 0.2);
+  
+  --shadow-card-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --shadow-card-hover-light: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 @keyframes fade-in {
@@ -29,7 +60,7 @@
   animation: fade-in 0.6s ease-out;
 }
 
-/* Ajustes específicos para móvil */
+/* Ajustes específicos para móvil - Login */
 @media (max-width: 1023px) {
   .login-mobile-panel {
     padding-top: clamp(60px, 8vh, 90px);
@@ -39,7 +70,7 @@
   }
 }
 
-/* Ajustes para pantallas bajas */
+/* Ajustes para pantallas bajas - Login */
 @media (max-width: 1023px) and (max-height: 700px) {
   .login-mobile-panel {
     padding-top: 40px;
