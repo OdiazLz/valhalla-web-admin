@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { useNavigate } from 'react-router-dom';
 import { AlertCircle, Mail, Sun, Moon, Eye, EyeOff, Dumbbell } from 'lucide-react';
 
@@ -12,8 +13,8 @@ export const LoginPage: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Estado para alternar entre Modo Oscuro (true) y Modo Claro (false)
-  const [isDark, setIsDark] = useState(true);
+  // Usar el contexto global del tema
+  const { isDark, toggleTheme } = useTheme();
 
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -36,13 +37,13 @@ export const LoginPage: React.FC = () => {
   return (
     <div
       className={`min-h-[100dvh] w-full flex flex-col lg:flex-row font-sans select-none overflow-hidden transition-colors duration-300 relative ${
-        isDark ? 'bg-[#0f172a] text-white' : 'bg-slate-50 text-slate-900'
+        isDark ? 'bg-[#0f172a] text-white' : 'bg-[#F1F5F9] text-slate-900'
       }`}
     >
       {/* ================= BOTÓN DE CAMBIO DE TEMA (ESQUINA SUPERIOR DERECHA) ================= */}
       <button
         type="button"
-        onClick={() => setIsDark(!isDark)}
+        onClick={toggleTheme}
         className={`absolute top-5 right-5 z-50 p-3 flex items-center gap-2 text-xs font-mono font-bold tracking-wider uppercase transition-all duration-300 shadow-lg cursor-pointer rounded-xl ${
           isDark
             ? 'bg-[#1e293b] text-orange-400 hover:bg-[#334155]'
