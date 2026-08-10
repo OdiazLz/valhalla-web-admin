@@ -5,16 +5,7 @@ export default {
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
-    extend: {
-      colors: {
-        valhalla: {
-          dark: '#0f172a',
-          card: '#1e293b',
-          gold: '#eab308',
-          accent: '#ef4444',
-        }
-      }
-    },
+    extend: {},
   },
   plugins: [],
 }
